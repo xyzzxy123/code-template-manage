@@ -32,7 +32,13 @@ Write `index.md` as Markdown sections. Use one level-one heading per scene, foll
 
 Keep the applicability and keywords concise. Derive Good and Bad summaries and their own keywords from the accepted examples in the linked scene. When an accepted side is absent, keep its heading, write `暂无已收录正例` or `暂无已收录反例`, and use `关键字：无`. A library introduction or title without a scene link is preamble. An empty library has no scene sections.
 
-Read existing table indexes as well as heading indexes. Treat the legacy columns `场景 | 匹配词 | 适用条件 | 文件` as scene title, applicability keywords, conditions, and link. When an authorized formal write updates an index, render that index in the heading format. Preserve the existing scenes, links, applicability, and search terms. Derive summaries from the corresponding accepted scene files. If a legacy link is broken or its scene cannot be read, keep its recorded fields, mark the summaries `待核实`, and report the affected entry.
+## Legacy indexes
+
+Read table rows (`场景 | 匹配词 | 适用条件 | 文件`) as well as heading sections. Convert a table to headings only when an authorized formal change updates that index. Preserve scenes, valid links, conditions and keywords. Derive summaries from the accepted scene files.
+
+- If a file is missing or unreadable, retain the recorded fields, mark its summaries `待核实` and report the entry.
+- For an external link or a path escaping the library's `few-shots/`, keep the original target as inline code, never as an active link. Do not open it. Mark the entry `待核实` and report it.
+- If conditions disagree, distinguish the recorded index text from the example's actual constraints. Flag the discrepancy for review.
 
 ## Scene file format
 

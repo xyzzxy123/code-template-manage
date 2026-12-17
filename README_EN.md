@@ -52,6 +52,19 @@ Clean up the mess in front of you. Then use `$ctm` to capture the good and bad e
 
 **Keep shitting. Take it slow, find a rhythm, and do it right.**
 
+## Install and run in Codex
+
+Copy the four directories under [`skills/`](skills/) into the target project's `.agents/skills/`. Keep any `agents/` and `references/` directories intact. The entry point should be at `.agents/skills/ctm/SKILL.md`. For personal use across projects, install in `~/.agents/skills/` instead. Keep one copy of each skill to avoid selecting a different version.
+
+In Codex CLI, run `/skills` or type `$` to choose a skill. The [Codex skills guide](https://learn.chatgpt.com/docs/build-skills) explains that CLI 0.176.0 and later include only names and paths in the initial list by default. Mention a skill directly to select a specific action.
+
+| Goal | Example |
+| --- | --- |
+| Look up examples before editing | `$code-few-shot-read Find pagination and streaming export examples` |
+| Capture review feedback | `$code-few-shot-manage Record this review's examples as personal candidates` |
+| Decide what to keep | `$code-few-shot-check Review personal candidates only` |
+| Choose from context | `$ctm` |
+
 ## The idea behind the skills
 
 Every time you're done yelling at the AI, have it review what happened. Record what you yelled about, why you yelled, and what changed afterward.
@@ -92,7 +105,7 @@ At closeout, use [`code-few-shot-check`](skills/code-few-shot-check/SKILL.md) to
 
 **So pissed off you don't know what to do next? Hand it to CTM! Keep yelling and hit CTM. It'll tell you what to do now.**
 
-Invoke [`ctm`](skills/ctm/SKILL.md) manually, for example with `$ctm` or `/ctm`. It starts with any action you explicitly requested, then looks at where you are in the recent conversation.
+Invoke [`ctm`](skills/ctm/SKILL.md) manually with `$ctm`. The `/ctm` spelling works only when the client passes it through as ordinary message text. It starts with any action you explicitly requested, then looks at where you are in the recent conversation.
 
 - **About to write code.** It uses `code-few-shot-read` to pull up examples for the relevant scenarios.
 - **Done yelling and you've explained what was wrong and why.** It uses `code-few-shot-manage` to record the lesson.
@@ -139,6 +152,8 @@ The AI saved the examples and counterexamples to the personal library, updated t
 | `C-P-01` | Good examples in the transaction tests used `orderBy('id')` with no direction, conflicting with the ordering example. | Use explicit `desc` in the affected examples and update the expected test order. |
 | `C-P-02` | The role eager-loading example didn't explain what `with()` loads or why. | Add a comment explaining the relationship's purpose. |
 | `R-P-01` | An older code excerpt referred to fields that had since changed. | Keep older excerpts that still demonstrate the rule. Record the review date and decision as provenance. |
+
+This example comes from an earlier review. Today, `check` uses only evidence saved in the libraries. Request a separate code review to compare examples against the current implementation.
 
 The AI updated the personal examples for the first two findings and withdrew the third suggestion. The user then explicitly asked CTM to check and add the team standards. CTM checked the personal library and saved the two approved rules on **sort direction** and **Eloquent eager-loading comments** to the team library.
 

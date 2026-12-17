@@ -1,6 +1,6 @@
 # Personal few-shot candidates
 
-Store pending examples in the project's `.code-few-shot-personal/candidates.md`. Resolve the library and candidate path within the selected project and report targets that escape it. Keep pending examples outside the formal index and scene files. Create the file on first capture with the heading `# 个人 Few-shot 候选`. The team library consists of accepted scenes and their index.
+Store pending examples in `.code-few-shot-personal/candidates.md`, outside the formal index and scenes. Create it on first capture with the heading `# 个人 Few-shot 候选`. Keep the resolved file inside the project's personal library. Apply [personal Git checks](personal-git.md) before writes or deletions.
 
 ## Entry format
 
@@ -16,12 +16,8 @@ Use one `## P-<UUID> <title>` heading per pending example. Generate a UUID once 
 
 1. Before adding an entry, read existing candidates and relevant personal scenes. Reuse the existing ID when the scene, conditions, judgment, and demonstrated behavior are equivalent. Add new supporting evidence to that entry when it contributes context. When the personal formal library already captures the same example, report that match. Leave formal files for explicit formal writes.
 2. Review from `candidates.md` and report each ID with its scene, conditions, code, rationale, original context, and source. Check relevant accepted examples for duplicate behavior or conflicts and show the proposed personal scene or the reason to keep the item pending. Ask which IDs to add, delete, or leave pending. A missing file or heading-only file means there are no stored candidates. Report a read error or malformed entry separately and keep its contents available for repair.
-3. Execute the user's specified actions on the selected IDs. Re-read the entries and planned target files. If material content has changed since approval, show the changed proposal for confirmation. Preserve other entries.
+3. Execute the user's specified actions on the selected IDs. Re-read the entries and planned target files. If an ID is missing or duplicated, leave the affected entries untouched and ask the user to identify the target. If material content has changed since approval, show the changed proposal for confirmation. Preserve other entries.
    - **Add to personal few-shots**: Use `code-few-shot-manage`'s formal-write procedure and [scene and index format](scene-format.md). Preserve the snippet, applicability, rationale, and provenance. Verify the accepted scene and index link first, then remove the approved entry from `candidates.md`. When an equivalent accepted example is already verified, reuse it and remove the approved pending entry. If formal persistence or verification fails, keep the pending entry and report what remains to complete. This order permits a retry after formal persistence.
    - **Delete candidate**: Remove the approved candidate block from `candidates.md`. Keep the heading when the queue becomes empty. Formal files are outside the candidate deletion scope.
    - **Leave pending**: Keep the existing entry for a later review.
-4. Verify the affected files and report the IDs added, deleted, or still pending. If candidate cleanup fails after a formal write, report that the accepted sample exists and that the pending ID still needs cleanup.
-
-## Personal Git writes
-
-Before any personal write in Git, run `git ls-files -- <personal-directory>`. If it returns tracked entries, report them and defer the personal write. Run `git check-ignore --no-index -- <path>` separately for every planned personal write or deletion path, including candidate, index, old and new scene paths as applicable. All checks must return 0. For empty library initialization, check the index and a prospective scene path. If ignore coverage is missing and the task permits changing `.gitignore`, add the anchored `/.code-few-shot-personal/` rule at the Git root, or its Git-root-relative equivalent for a scoped subproject, and repeat the checks. Otherwise report the affected paths and defer the personal write.
+4. Verify the affected files. Report saved IDs with scene, judgment, rationale and source. After review, report the IDs added, deleted or left pending. If cleanup fails after a formal write, identify the accepted sample and the pending ID that still needs cleanup.
