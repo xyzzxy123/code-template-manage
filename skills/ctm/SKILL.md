@@ -1,6 +1,6 @@
 ---
 name: ctm
-description: Use when the user manually invokes $ctm to choose a release, acceptance or code example workflow. Skip quoted commands.
+description: 用户手动调用 $ctm 时，根据上下文选择代码样例、上线交付或业务验收流程。忽略引文和示例中的命令。
 ---
 
 # ctm

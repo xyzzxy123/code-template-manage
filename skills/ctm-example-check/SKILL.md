@@ -1,6 +1,6 @@
 ---
 name: ctm-example-check
-description: Use when reviewing or deciding stored personal candidates or auditing project few-shot libraries for conflicts, duplication or coverage. Skip source code reviews.
+description: 需要审阅候选、处理已确认的候选决策或检查代码样例库的重复、冲突和覆盖情况时使用。源码评审时跳过。
 ---
 
 # Check code few-shots

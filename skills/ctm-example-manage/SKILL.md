@@ -1,6 +1,6 @@
 ---
 name: ctm-example-manage
-description: Use when capturing, saving or editing project few-shots, initializing a library, or recording why a concrete snippet was accepted or rejected. Skip audits.
+description: 需要记录代码正反例、整理候选、编辑样例或初始化样例库时使用。审查样例库时跳过。
 ---
 
 # Manage code few-shots

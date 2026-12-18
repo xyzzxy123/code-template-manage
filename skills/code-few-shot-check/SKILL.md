@@ -1,6 +1,6 @@
 ---
 name: code-few-shot-check
-description: Use when explicitly invoking the legacy $code-few-shot-check command.
+description: 仅在用户显式调用旧命令 $code-few-shot-check 时使用。沿用旧命令审阅候选样例，检查样例库中的重复和冲突。
 ---
 
 # 兼容入口

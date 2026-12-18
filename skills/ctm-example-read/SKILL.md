@@ -1,6 +1,6 @@
 ---
 name: ctm-example-read
-description: Use when looking up accepted project few-shots or applying them before a code change. Skip capture and library audits.
+description: 需要查找已收录的项目代码样例或在编码前参考样例时使用。记录和审查样例时跳过。
 ---
 
 # Read code few-shots

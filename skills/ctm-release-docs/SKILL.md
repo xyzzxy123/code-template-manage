@@ -1,6 +1,6 @@
 ---
 name: ctm-release-docs
-description: Use when preparing user-facing 上线更新公告、后台截图教程、使用文档或可一键下载 PDF 的离线 HTML。
+description: 需要根据工作树变更制作上线公告、后台截图教程或可一键下载 PDF 的离线 HTML 使用文档时使用。
 ---
 
 # 上线公告与使用文档

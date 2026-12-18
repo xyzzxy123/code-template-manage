@@ -1,6 +1,6 @@
 ---
 name: ctm-test-run
-description: Use when 需要自动执行验收、收集页面和数据证据、复测或汇总离线 HTML 测试报告。
+description: 需要执行验收或复测，收集页面和数据证据，也可仅汇总已有结果生成离线 HTML 报告时使用。
 ---
 
 # 自动化验收与报告

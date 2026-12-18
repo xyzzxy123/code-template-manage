@@ -1,6 +1,6 @@
 ---
 name: acceptance-test
-description: Use when explicitly invoking the legacy $acceptance-test command.
+description: 仅在用户显式调用旧命令 $acceptance-test 时使用。按请求编写测试方案、执行验收或汇总已有测试结果。
 ---
 
 # 兼容入口

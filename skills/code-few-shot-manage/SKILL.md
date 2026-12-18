@@ -1,6 +1,6 @@
 ---
 name: code-few-shot-manage
-description: Use when explicitly invoking the legacy $code-few-shot-manage command.
+description: 仅在用户显式调用旧命令 $code-few-shot-manage 时使用。沿用旧命令记录代码经验、编辑样例或初始化样例库。
 ---
 
 # 兼容入口

@@ -1,6 +1,6 @@
 interface:
   display_name: "CTM"
-  short_description: "Route code examples, release guides, videos and acceptance tests"
+  short_description: "根据当前对话选择代码样例、上线交付或业务验收流程。"
 
 policy:
   allow_implicit_invocation: false

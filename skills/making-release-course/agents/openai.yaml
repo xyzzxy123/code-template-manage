@@ -1,5 +1,5 @@
 interface:
-  display_name: "making-release-course (legacy)"
-  short_description: "兼容旧命令，按原请求转到 ctm-release-video"
+  display_name: "CTM-上线-教学视频和封面（旧版入口）"
+  short_description: "按请求编写上线文档或制作教学视频、配音和封面。"
 policy:
   allow_implicit_invocation: false

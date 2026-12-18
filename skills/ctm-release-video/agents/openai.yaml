@@ -1,4 +1,4 @@
 interface:
-  display_name: "Making Release Course"
-  short_description: "根据功能上线素材制作面向使用者的教学视频、封面和课程简介"
+  display_name: "CTM-上线-教学视频和封面"
+  short_description: "根据上线文档制作教学视频、封面和简介，对齐配音、字幕与画面。"
   default_prompt: "用 $ctm-release-video 根据这些上线资料制作教学视频、视频封面和一段简短的课程简介。"

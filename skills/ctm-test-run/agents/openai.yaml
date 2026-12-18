@@ -1,3 +1,3 @@
 interface:
-  display_name: "CTM · 自动化验收"
-  short_description: "需要自动执行验收、收集页面和数据证据、复测或汇总离线 HTML 测试报告。"
+  display_name: "CTM-测试-执行方案"
+  short_description: "执行验收或复测，收集页面和数据证据，也可仅汇总已有结果生成离线 HTML 报告。"

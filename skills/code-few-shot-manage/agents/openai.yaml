@@ -1,5 +1,5 @@
 interface:
-  display_name: "code-few-shot-manage (legacy)"
-  short_description: "兼容旧命令，按原请求转到 ctm-example-manage"
+  display_name: "CTM-代码样例-管理（旧版入口）"
+  short_description: "沿用旧命令记录代码经验、编辑样例或初始化样例库。"
 policy:
   allow_implicit_invocation: false

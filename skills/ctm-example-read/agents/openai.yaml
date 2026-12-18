@@ -1,3 +1,3 @@
 interface:
-  display_name: "Code Few-shot Read"
-  short_description: "Find accepted project examples before editing code"
+  display_name: "CTM-代码样例-查找"
+  short_description: "编写或修改代码前，先查个人样例，再从团队库补充未覆盖的场景。"

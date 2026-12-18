@@ -1,6 +1,6 @@
 ---
 name: ctm-test-plan
-description: Use when 需要按 worktree 变更和 ticket 编写验收方案、回归清单或人工测试步骤。
+description: 需要根据工作树变更和关联工单编写验收方案、回归清单或人工测试步骤时使用。
 ---
 
 # 编写验收方案

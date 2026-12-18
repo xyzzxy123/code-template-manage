@@ -1,6 +1,6 @@
 ---
 name: making-release-course
-description: Use when explicitly invoking the legacy $making-release-course command.
+description: 仅在用户显式调用旧命令 $making-release-course 时使用。按请求编写上线文档或制作教学视频、配音和封面。
 ---
 
 # 兼容入口

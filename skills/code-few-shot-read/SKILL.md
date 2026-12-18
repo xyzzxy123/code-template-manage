@@ -1,6 +1,6 @@
 ---
 name: code-few-shot-read
-description: Use when explicitly invoking the legacy $code-few-shot-read command.
+description: 仅在用户显式调用旧命令 $code-few-shot-read 时使用。沿用旧命令查找适用的个人和团队代码样例。
 ---
 
 # 兼容入口

@@ -1,5 +1,5 @@
 interface:
-  display_name: "acceptance-test (legacy)"
-  short_description: "兼容旧命令，按原请求转到 ctm-test-plan"
+  display_name: "CTM-测试-业务验收（旧版入口）"
+  short_description: "按请求编写测试方案、执行验收或汇总已有测试结果。"
 policy:
   allow_implicit_invocation: false
