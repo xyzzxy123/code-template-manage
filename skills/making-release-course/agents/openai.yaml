@@ -1,0 +1,5 @@
+interface:
+  display_name: "making-release-course (legacy)"
+  short_description: "兼容旧命令，按原请求转到 ctm-release-video"
+policy:
+  allow_implicit_invocation: false

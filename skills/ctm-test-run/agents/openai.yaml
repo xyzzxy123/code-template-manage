@@ -1,0 +1,3 @@
+interface:
+  display_name: "CTM · 自动化验收"
+  short_description: "需要自动执行验收、收集页面和数据证据、复测或汇总离线 HTML 测试报告。"

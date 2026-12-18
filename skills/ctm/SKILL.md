@@ -1,6 +1,6 @@
 ---
 name: ctm
-description: Use when the user manually invokes $ctm to choose a code few-shot action. Skip quoted commands.
+description: Use when the user manually invokes $ctm to choose a release, acceptance or code example workflow. Skip quoted commands.
 ---
 
 # ctm
@@ -9,10 +9,16 @@ description: Use when the user manually invokes $ctm to choose a code few-shot a
 
 | 本次意图 | 使用的技能 |
 | --- | --- |
-| 查已收录的样例，或准备实现、修改代码 | `code-few-shot-read`，在改代码前按场景查找 |
-| 从对话复盘纠正过的写法、记录有理由的具体正反例，或直接保存、编辑、初始化样例库 | `code-few-shot-manage`，区分预览、个人候选和正式入库 |
-| 审阅或处理已有候选、检查库内冲突和重复、执行已确认的审计方案，或明确开始收尾 | `code-few-shot-check`，按指定范围处理 |
+| 从 worktree 总结用户可见更新、后台截图、公告、使用教程或 PDF | `ctm-release-docs` |
+| 根据公告制作教学视频、配音、字幕、封面或校验课程 | `ctm-release-video` |
+| 从变更和 ticket 梳理验收点、人工清单，新建、补充、修改或评审方案（含已有方案） | `ctm-test-plan` |
+| 按方案自动验收、取证、复测或用已有证据生成报告 | `ctm-test-run` |
+| 查已收录的样例，或准备实现、修改代码 | `ctm-example-read`，在改代码前按场景查找 |
+| 从对话复盘纠正过的写法、记录有理由的具体正反例，或直接保存、编辑、初始化样例库 | `ctm-example-manage`，区分预览、个人候选和正式入库 |
+| 审阅或处理已有候选、检查库内冲突和重复、执行已确认的审计方案，或明确开始样例库收尾 | `ctm-example-check`，按指定范围处理 |
 
 优先执行本次明确指定的动作，多项按用户指定的顺序执行。单独发送命令时，根据最近对话选择尚未完成的下一步。例如，刚确认分页改用唯一排序键的理由后发送 `$ctm`，整理个人候选。随后发送 `$ctm 只审个人候选`，改为审阅已记录的条目。缺少项目或无法确定意图时，只询问决定下一步所需的信息。
 
 读取所选技能的 `SKILL.md` 并执行，沿用用户指定的项目、范围、只读要求和已有授权。手动调用只选择工作流，代码修改、正式入库和审计后的变更仍按所选技能的授权条件处理。报告所选技能和结果。缺少对应技能时，指出其名称和受影响的动作。
+
+先识别当前交付物和未完成步骤。“已登录”恢复原任务的原会话（后台教程、验收或火山配音），不新开窗口。公告已确认且之前要求做课时继续视频；方案已评审且已授权回归时继续实测。只有产物或“收尾”字样不足以推断新增任务。要求两个阶段时按文档→视频、方案→执行顺序交接文件。只汇总旧证据走 report-only，跳过方案、登录、实测和恢复，只要方案不访问后台。选中技能的 SKILL.md 缺失时不得推测执行。任何浏览器操作先遵守[浏览器前置条件](references/browser.md)，规范不可读时不操作浏览器。

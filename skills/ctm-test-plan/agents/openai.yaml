@@ -1,0 +1,3 @@
+interface:
+  display_name: "CTM · 测试方案"
+  short_description: "需要按 worktree 变更和 ticket 编写验收方案、回归清单或人工测试步骤。"

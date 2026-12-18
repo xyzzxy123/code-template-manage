@@ -54,16 +54,39 @@ CTM！骂都骂了，把这次改对的写法、原来的反例，还有为什�
 
 ## 在 Codex 中安装和调用
 
-把 [`skills/`](skills/) 下的四个目录完整复制到目标项目的 `.agents/skills/`，保留各自的 `agents/` 和 `references/`。例如入口文件应位于 `.agents/skills/ctm/SKILL.md`。希望所有项目共用时，改装在 `~/.agents/skills/`。同名技能只装一份，避免选错版本。
+把 [`skills/`](skills/) 下的全部目录完整复制到目标项目的 `.agents/skills/`，保留各自的 `agents/`、`references/`、`assets/` 和 `scripts/`。例如入口文件应位于 `.agents/skills/ctm/SKILL.md`。希望所有项目共用时，改装在 `~/.agents/skills/`。同名技能只装一份，避免选错版本。
 
 在 Codex CLI 输入 `/skills` 查看，或输入 `$` 选择技能。根据 [Codex 技能文档](https://learn.chatgpt.com/docs/build-skills)，CLI 从 0.176.0 起默认只在初始列表中提供名称和路径。想指定某一步，可以直接点名。
 
 | 目的 | 示例 |
 | --- | --- |
-| 写代码前查样例 | `$code-few-shot-read 查分页排序和流式导出的样例` |
-| 记录评审教训 | `$code-few-shot-manage 把这次评审的正反例记成个人候选` |
-| 决定候选去留 | `$code-few-shot-check 只审个人候选` |
+| 写代码前查样例 | `$ctm-example-read 查分页排序和流式导出的样例` |
+| 记录评审教训 | `$ctm-example-manage 把这次评审的正反例记成个人候选` |
+| 决定候选去留 | `$ctm-example-check 只审个人候选` |
 | 按当前上下文选一步 | `$ctm` |
+
+### 上线与验收
+
+| 示例 | 交付物 |
+| --- | --- |
+| `$ctm-release-docs 根据当前 worktree 写公告和使用教程` | 单文件 HTML，内嵌截图和可一键下载的 PDF |
+| `$ctm-release-video 根据已确认的公告做教学视频` | HyperFrames 视频、封面、配音、字幕和简介 |
+| `$ctm-test-plan 按当前 worktree 和 ticket 只写测试方案` | 人工清单 plan.md 与可接续的 cases.json |
+| `$ctm-test-run 按已确认的方案回归并出报告` | 内嵌截图和数据证据的离线 HTML |
+
+也可以直接说 `$ctm 按刚才的方案回归`。只要方案时不会实测，只汇总证据时不会重跑。跨技能引用依赖同级目录，请整套安装。升级前备份本地修改并替换同名旧版。旧命令 `code-few-shot-read`、`code-few-shot-manage`、`code-few-shot-check` 分别转到对应的 `ctm-example-*`；`making-release-course` 和 `acceptance-test` 按请求分流到对应阶段。已有样例库无需迁移。
+
+打包和报告使用 Python 3.9+。视频脚本需要 Python 3.10+，制作使用 HyperFrames、FFmpeg 和火山引擎网页配音。浏览器操作需安装 playwright-cli 技能，缺少时先询问，拒绝则跳过浏览器操作。在可见窗口自行打开后台地址并登录，或在已打开的火山引擎页面登录，然后回复“已登录”。无需传递密码或验证码。
+
+含截图的公告需要在运行预览和打包脚本的 Python 环境中安装 Pillow（`python -m pip install Pillow`）。预览和打包都会检查静态 HTML、内嵌图片与资源引用。最终预览还会比对内嵌 PDF 和原件。接收人只需要 HTML 文件。
+
+已有方案时可以只评审或补充，不会因此启动实测。说“只整理现有结果”会使用 `report-only`，无需登录。历史人工结论没有附件时，标明来源并在用例设置 `"origin": "manual"`，报告单列未独立验证的数量。实测的通过和失败仍需附证据。
+
+默认音色是团子 3.0。用户已指定或项目已经确认的音色可以复用。新选音色先试音，确认状态只保存在当前课程工程内。
+
+### 本地回归
+
+安装 Pillow 后在仓库根目录运行 `python -B -m unittest discover -s tests`。临时文件位于 `.vibe/`。技能选择、登录交接和缺依赖的场景另见[路由回归用例](tests/routing.md)。
 
 ## SKILL理念
 
@@ -73,9 +96,9 @@ CTM！骂都骂了，把这次改对的写法、原来的反例，还有为什�
 
 团队里的每个人都可以按自己的判断，把评审中纠正的写法记成个人候选。收尾时挑出值得复用的例子，确认后放进个人库。需要全团队一起用的例子，再明确收进团队库。
 
-### code-few-shot-manage
+### ctm-example-manage
 
-评审里刚说清楚哪段代码有问题、该怎么改，就用 [`code-few-shot-manage`](skills/code-few-shot-manage/SKILL.md) 把它记下来。它会保存正反例的代码片段、适用条件、判断理由和来源。正例和反例各有独立的候选编号，方便之后分别决定去留。
+评审里刚说清楚哪段代码有问题、该怎么改，就用 [`ctm-example-manage`](skills/ctm-example-manage/SKILL.md) 把它记下来。它会保存正反例的代码片段、适用条件、判断理由和来源。正例和反例各有独立的候选编号，方便之后分别决定去留。
 
 ```text
 项目根目录/
@@ -92,13 +115,13 @@ CTM！骂都骂了，把这次改对的写法、原来的反例，还有为什�
 要写团队库，明确指定团队库并确认要存的样例。
 Git 项目里的个人库应保持未跟踪，并在根目录的 `.gitignore` 中加入 `/.code-few-shot-personal/`。
 
-### code-few-shot-read
+### ctm-example-read
 
-要实现新功能、修 Bug 或改现有代码时，先用 [`code-few-shot-read`](skills/code-few-shot-read/SKILL.md) 按场景查已入库的样例。每个场景先查个人库，个人库没匹配到再查团队库。两边都没找到适用的例子，就参考项目约定和附近的代码。待审候选入库后，才会进入这一步的检索范围。
+要实现新功能、修 Bug 或改现有代码时，先用 [`ctm-example-read`](skills/ctm-example-read/SKILL.md) 按场景查已入库的样例。每个场景先查个人库，个人库没匹配到再查团队库。两边都没找到适用的例子，就参考项目约定和附近的代码。待审候选入库后，才会进入这一步的检索范围。
 
-### code-few-shot-check
+### ctm-example-check
 
-收尾时用 [`code-few-shot-check`](skills/code-few-shot-check/SKILL.md)。可以只审个人候选，也可以按指定范围审查正式样例库。
+收尾时用 [`ctm-example-check`](skills/ctm-example-check/SKILL.md)。可以只审个人候选，也可以按指定范围审查正式样例库。
 
 - **审候选。** 看候选和正式样例有没有重复或冲突，再按编号选择入库、删除或暂留。入库时先验证正式样例和索引，再移除对应候选。
 - **审正式库。** 检查冲突、可合并的样例、团队库对个人样例的覆盖，以及索引问题。它会给出带编号的修改预览，确认后处理选中的条目。
@@ -109,9 +132,9 @@ Git 项目里的个人库应保持未跟踪，并在根目录的 `.gitignore` �
 
 手动调用 [`ctm`](skills/ctm/SKILL.md)，建议发送 `$ctm`。`/ctm` 仅在客户端将它作为普通消息传给模型时有效。它先看你这次有没有明确指定动作，再看最近的对话走到哪一步。
 
-- **马上要写代码。** 先走 `code-few-shot-read`，把相关场景的样例翻出来。
-- **刚骂完，已经说清楚哪段写错了、为什么。** 走 `code-few-shot-manage`，把这次的教训记下来。
-- **这轮干完了，或者你明确要审候选。** 走 `code-few-shot-check`，按你指定的范围做收尾。
+- **马上要写代码。** 先走 `ctm-example-read`，把相关场景的样例翻出来。
+- **刚骂完，已经说清楚哪段写错了、为什么。** 走 `ctm-example-manage`，把这次的教训记下来。
+- **这轮干完了，或者你明确要审候选。** 走 `ctm-example-check`，按你指定的范围做收尾。
 
 光凭上下文还定不下来时，它会问你现在想先做哪一步。选定后，它会按对应技能的流程执行。
 
@@ -125,7 +148,7 @@ Git 项目里的个人库应保持未跟踪，并在根目录的 `.gitignore` �
 
 AI 把候选列表改成 `->orderBy('id', 'desc')`。回归测试验证返回顺序为 `[29, 24, 21]`，15 项测试、141 个断言通过。
 
-CTM 选了 `code-few-shot-manage`，整理出一组「查询排序」候选。正例是 `->orderBy('id', 'desc')`，反例是省略方向的 `->orderBy('id')`。这个项目约定默认降序，业务要求升序时明确写 `asc`。
+CTM 选了 `ctm-example-manage`，整理出一组「查询排序」候选。正例是 `->orderBy('id', 'desc')`，反例是省略方向的 `->orderBy('id')`。这个项目约定默认降序，业务要求升序时明确写 `asc`。
 
 ### 干完了，回头看看哪些值得记
 
@@ -147,7 +170,7 @@ AI 将三组正反例写入个人库，更新索引并核对了 Git 忽略状态
 
 > **用户**　`$ctm` 检查一下模板代码。
 
-`code-few-shot-check` 读完了个人库的 **10 个场景、44 个样例**，其中 24 个正例、20 个反例。它先给报告，把决定留给用户。当时还没有团队库，也没有待审的候选文件。
+`ctm-example-check` 读完了个人库的 **10 个场景、44 个样例**，其中 24 个正例、20 个反例。它先给报告，把决定留给用户。当时还没有团队库，也没有待审的候选文件。
 
 | 编号 | AI 找到的问题 | 用户的决定 |
 | --- | --- | --- |

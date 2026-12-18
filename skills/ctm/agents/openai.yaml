@@ -1,6 +1,6 @@
 interface:
   display_name: "CTM"
-  short_description: "Choose whether to look up, capture or review code examples"
+  short_description: "Route code examples, release guides, videos and acceptance tests"
 
 policy:
   allow_implicit_invocation: false

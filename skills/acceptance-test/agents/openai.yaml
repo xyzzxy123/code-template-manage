@@ -1,0 +1,5 @@
+interface:
+  display_name: "acceptance-test (legacy)"
+  short_description: "兼容旧命令，按原请求转到 ctm-test-plan"
+policy:
+  allow_implicit_invocation: false

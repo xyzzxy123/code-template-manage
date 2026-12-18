@@ -1,3 +1,5 @@
 interface:
-  display_name: "Code Few-shot Manage"
-  short_description: "Capture review feedback or save approved examples"
+  display_name: "code-few-shot-manage (legacy)"
+  short_description: "兼容旧命令，按原请求转到 ctm-example-manage"
+policy:
+  allow_implicit_invocation: false

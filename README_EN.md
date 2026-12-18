@@ -54,16 +54,39 @@ Clean up the mess in front of you. Then use `$ctm` to capture the good and bad e
 
 ## Install and run in Codex
 
-Copy the four directories under [`skills/`](skills/) into the target project's `.agents/skills/`. Keep any `agents/` and `references/` directories intact. The entry point should be at `.agents/skills/ctm/SKILL.md`. For personal use across projects, install in `~/.agents/skills/` instead. Keep one copy of each skill to avoid selecting a different version.
+Copy all directories under [`skills/`](skills/) into the target project's `.agents/skills/`. Keep any `agents/`, `references/`, `assets/` and `scripts/` directories intact. The entry point should be at `.agents/skills/ctm/SKILL.md`. For personal use across projects, install in `~/.agents/skills/` instead. Keep one copy of each skill to avoid selecting a different version.
 
 In Codex CLI, run `/skills` or type `$` to choose a skill. The [Codex skills guide](https://learn.chatgpt.com/docs/build-skills) explains that CLI 0.176.0 and later include only names and paths in the initial list by default. Mention a skill directly to select a specific action.
 
 | Goal | Example |
 | --- | --- |
-| Look up examples before editing | `$code-few-shot-read Find pagination and streaming export examples` |
-| Capture review feedback | `$code-few-shot-manage Record this review's examples as personal candidates` |
-| Decide what to keep | `$code-few-shot-check Review personal candidates only` |
+| Look up examples before editing | `$ctm-example-read Find pagination and streaming export examples` |
+| Capture review feedback | `$ctm-example-manage Record this review's examples as personal candidates` |
+| Decide what to keep | `$ctm-example-check Review personal candidates only` |
 | Choose from context | `$ctm` |
+
+### Releases and acceptance
+
+| Example | Output |
+| --- | --- |
+| `$ctm-release-docs Document this worktree for users` | Offline announcement and guide with a one-click PDF download |
+| `$ctm-release-video Turn the guide into a course` | HyperFrames MP4, matching cover, narration and subtitles |
+| `$ctm-test-plan Map changes and tickets to acceptance cases` | plan.md and cases.json |
+| `$ctm-test-run Run the approved cases` | Offline HTML with embedded screenshots and data evidence |
+
+`$ctm` uses the current request and recent context. A plan alone never starts a test. Install the complete set together. Replace older copies after backing up local edits. The legacy commands `code-few-shot-read`, `code-few-shot-manage`, `code-few-shot-check`, `making-release-course` and `acceptance-test` forward to the corresponding workflows. Library paths stay unchanged.
+
+Packaging and reports use Python 3.9+. Video production uses Python 3.10+, HyperFrames, FFmpeg and Volcengine web TTS. Browser work requires the playwright-cli skill. CTM asks before installing a missing skill. If declined, browser actions stop. Open the admin URL in the visible window or sign in on the Volcengine page and say “logged in”. Never send credentials.
+
+For guides with screenshots, install Pillow in the Python environment used for preview and packaging (`python -m pip install Pillow`). Both steps check static markup and embedded images. Final preview also compares the embedded PDF with the original. Recipients only need the HTML file.
+
+Reviewing or editing an existing plan never authorizes execution. Use `report-only` to summarize existing results without signing in. Set `"origin": "manual"` and identify the source for historical human observations without attachments. The report identifies unverified entries. Live pass and fail results still require evidence.
+
+The default voice is 团子 3.0. Reuse a voice the user specified or approved. Otherwise, confirm a sample and record approval only in the course project.
+
+### Local regression tests
+
+With Pillow installed, run `python -B -m unittest discover -s tests` at the repository root. Temporary files go under `.vibe/`. See the [routing scenarios](tests/routing.md) for skill selection, login and missing dependencies.
 
 ## The idea behind the skills
 
@@ -73,9 +96,9 @@ Every time you're done yelling at the AI, have it review what happened. Record w
 
 Everyone on the team can use their own judgment to record corrections from review as personal candidates. At closeout, pick the examples worth reusing and confirm which ones go into your personal library. Explicitly save examples the whole team should use to the team library.
 
-### code-few-shot-manage
+### ctm-example-manage
 
-Once a review explains what went wrong and how to fix it, use [`code-few-shot-manage`](skills/code-few-shot-manage/SKILL.md) to record it. It keeps the code snippets, when they apply, the reasoning, and where the decision came from. The good and bad examples get separate candidate IDs so you can decide what to do with each one.
+Once a review explains what went wrong and how to fix it, use [`ctm-example-manage`](skills/ctm-example-manage/SKILL.md) to record it. It keeps the code snippets, when they apply, the reasoning, and where the decision came from. The good and bad examples get separate candidate IDs so you can decide what to do with each one.
 
 ```text
 Project root/
@@ -90,13 +113,13 @@ Project root/
 
 A retrospective records personal candidates by default. An explicit request to save directly writes accepted examples to the personal library and updates its index. To save to the team library, select it explicitly and confirm which examples to share. In Git projects, keep the personal library untracked and add `/.code-few-shot-personal/` to the root `.gitignore`.
 
-### code-few-shot-read
+### ctm-example-read
 
-Before implementing a feature, fixing a bug, or editing existing code, use [`code-few-shot-read`](skills/code-few-shot-read/SKILL.md) to look up accepted examples for the scenario. It checks the personal library first, then looks in the team library for scenarios still unmatched. If neither has an applicable example, follow the project's conventions and nearby code. A pending candidate becomes searchable here once it joins the library.
+Before implementing a feature, fixing a bug, or editing existing code, use [`ctm-example-read`](skills/ctm-example-read/SKILL.md) to look up accepted examples for the scenario. It checks the personal library first, then looks in the team library for scenarios still unmatched. If neither has an applicable example, follow the project's conventions and nearby code. A pending candidate becomes searchable here once it joins the library.
 
-### code-few-shot-check
+### ctm-example-check
 
-At closeout, use [`code-few-shot-check`](skills/code-few-shot-check/SKILL.md) to review candidates or audit the accepted examples.
+At closeout, use [`ctm-example-check`](skills/ctm-example-check/SKILL.md) to review candidates or audit the accepted examples.
 
 - **Review candidates.** Compare them with accepted examples for duplicates and conflicts, then choose which IDs to add, delete, or leave pending. When adding one, the skill verifies the accepted example and index before removing its pending entry.
 - **Audit the libraries.** Check for conflicts, examples worth merging, personal examples already covered by the team library, and index problems. The skill numbers and previews changes, then applies the items you confirm.
@@ -107,9 +130,9 @@ At closeout, use [`code-few-shot-check`](skills/code-few-shot-check/SKILL.md) to
 
 Invoke [`ctm`](skills/ctm/SKILL.md) manually with `$ctm`. The `/ctm` spelling works only when the client passes it through as ordinary message text. It starts with any action you explicitly requested, then looks at where you are in the recent conversation.
 
-- **About to write code.** It uses `code-few-shot-read` to pull up examples for the relevant scenarios.
-- **Done yelling and you've explained what was wrong and why.** It uses `code-few-shot-manage` to record the lesson.
-- **Wrapping up or asking to review candidates.** It uses `code-few-shot-check` for the scope you requested.
+- **About to write code.** It uses `ctm-example-read` to pull up examples for the relevant scenarios.
+- **Done yelling and you've explained what was wrong and why.** It uses `ctm-example-manage` to record the lesson.
+- **Wrapping up or asking to review candidates.** It uses `ctm-example-check` for the scope you requested.
 
 If the context leaves the next step unclear, CTM asks what you want to do first. Once the choice is clear, it follows the selected skill's workflow.
 
@@ -123,7 +146,7 @@ These excerpts come from a PHP endpoint review. Project-specific paths and class
 
 The AI changed the list to `->orderBy('id', 'desc')`. A regression test verified the order `[29, 24, 21]`. All 15 tests and 141 assertions passed.
 
-CTM chose `code-few-shot-manage` and drafted a candidate for query ordering. The good example was `->orderBy('id', 'desc')`. The counterexample was `->orderBy('id')` with no direction. This project uses descending order by default and spells out `asc` when the feature needs ascending order.
+CTM chose `ctm-example-manage` and drafted a candidate for query ordering. The good example was `->orderBy('id', 'desc')`. The counterexample was `->orderBy('id')` with no direction. This project uses descending order by default and spells out `asc` when the feature needs ascending order.
 
 ### Wrap up and see what is worth keeping
 
@@ -145,7 +168,7 @@ The AI saved the examples and counterexamples to the personal library, updated t
 
 > **User**　`$ctm` Check the code examples.
 
-`code-few-shot-check` read **10 scenarios and 44 examples** in the personal library, including 24 good examples and 20 counterexamples. It reported the findings for the user to decide on. At that point the project had no team library or pending candidate file.
+`ctm-example-check` read **10 scenarios and 44 examples** in the personal library, including 24 good examples and 20 counterexamples. It reported the findings for the user to decide on. At that point the project had no team library or pending candidate file.
 
 | ID | What the AI found | What the user decided |
 | --- | --- | --- |

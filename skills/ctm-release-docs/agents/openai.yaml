@@ -1,0 +1,3 @@
+interface:
+  display_name: "CTM · 上线公告与使用文档"
+  short_description: "根据工作树变更和后台截图生成可离线分享、可下载 PDF 的用户指南"
