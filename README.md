@@ -74,7 +74,7 @@ CTM！骂都骂了，把这次改对的写法、原来的反例，还有为什�
 | `$ctm-test-plan 按当前 worktree 和 ticket 只写测试方案` | 人工清单 plan.md 与可接续的 cases.json |
 | `$ctm-test-run 按已确认的方案回归并出报告` | 内嵌截图和数据证据的离线 HTML |
 
-也可以直接说 `$ctm 按刚才的方案回归`。只要方案时不会实测，只汇总证据时不会重跑。跨技能引用依赖同级目录，请整套安装。升级前备份本地修改并替换同名旧版。旧命令 `code-few-shot-read`、`code-few-shot-manage`、`code-few-shot-check` 分别转到对应的 `ctm-example-*`；`making-release-course` 和 `acceptance-test` 按请求分流到对应阶段。已有样例库无需迁移。
+也可以直接说 `$ctm 按刚才的方案回归`。只要方案时不会实测，只汇总证据时不会重跑。跨技能引用依赖同级目录，请整套安装 `ctm` 和 7 个 `ctm-*` 技能。升级前备份本地修改，更新同名技能并移除以前安装的 CTM 兼容入口。已有样例库无需迁移。
 
 打包和报告使用 Python 3.9+。视频脚本需要 Python 3.10+，制作使用 HyperFrames、FFmpeg 和火山引擎网页配音。浏览器操作需安装 playwright-cli 技能，缺少时先询问，拒绝则跳过浏览器操作。在可见窗口自行打开后台地址并登录，或在已打开的火山引擎页面登录，然后回复“已登录”。无需传递密码或验证码。
 

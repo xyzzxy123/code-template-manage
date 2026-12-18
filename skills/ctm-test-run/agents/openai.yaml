@@ -1,3 +1,3 @@
 interface:
-  display_name: "CTM-测试-执行方案"
+  display_name: "CTM Test Run"
   short_description: "执行验收或复测，收集页面和数据证据，也可仅汇总已有结果生成离线 HTML 报告。"

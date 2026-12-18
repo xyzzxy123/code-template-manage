@@ -1,5 +1,0 @@
-interface:
-  display_name: "CTM-代码样例-审查（旧版入口）"
-  short_description: "沿用旧命令审阅候选样例，检查样例库中的重复和冲突。"
-policy:
-  allow_implicit_invocation: false

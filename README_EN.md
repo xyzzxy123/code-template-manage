@@ -74,7 +74,7 @@ In Codex CLI, run `/skills` or type `$` to choose a skill. The [Codex skills gui
 | `$ctm-test-plan Map changes and tickets to acceptance cases` | plan.md and cases.json |
 | `$ctm-test-run Run the approved cases` | Offline HTML with embedded screenshots and data evidence |
 
-`$ctm` uses the current request and recent context. A plan alone never starts a test. Install the complete set together. Replace older copies after backing up local edits. The legacy commands `code-few-shot-read`, `code-few-shot-manage`, `code-few-shot-check`, `making-release-course` and `acceptance-test` forward to the corresponding workflows. Library paths stay unchanged.
+`$ctm` uses the current request and recent context. A plan alone never starts a test. Install `ctm` and the seven `ctm-*` skills together. Back up local edits before upgrading, replace matching skills and remove previously installed CTM compatibility aliases. Library paths stay unchanged.
 
 Packaging and reports use Python 3.9+. Video production uses Python 3.10+, HyperFrames, FFmpeg and Volcengine web TTS. Browser work requires the playwright-cli skill. CTM asks before installing a missing skill. If declined, browser actions stop. Open the admin URL in the visible window or sign in on the Volcengine page and say “logged in”. Never send credentials.
 

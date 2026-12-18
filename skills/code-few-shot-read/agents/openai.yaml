@@ -1,5 +1,0 @@
-interface:
-  display_name: "CTM-代码样例-查找（旧版入口）"
-  short_description: "沿用旧命令查找适用的个人和团队代码样例。"
-policy:
-  allow_implicit_invocation: false

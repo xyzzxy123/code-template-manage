@@ -1,3 +1,3 @@
 interface:
-  display_name: "CTM-代码样例-审查"
+  display_name: "CTM Example Check"
   short_description: "审阅候选样例，检查重复、冲突和遗漏，确认后再修改。"
