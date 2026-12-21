@@ -1,0 +1,4 @@
+interface:
+  display_name: "CTM Event Storming"
+  short_description: "从已知或待确认的需求推演领域事件、命令和业务规则，整理分歧并生成离线报告。"
+  default_prompt: "用 $ctm-event-storming 梳理当前需求，展示事件卡和未决问题，最后生成事件风暴结果报告。"
