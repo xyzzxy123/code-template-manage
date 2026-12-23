@@ -1,9 +1,13 @@
 """Offline regression tests. Run from a checkout with Python 3.9+ and Pillow."""
 import base64
+from contextlib import redirect_stderr
+import io
 import json
 from pathlib import Path
 import re
 import runpy
+import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -117,6 +121,32 @@ class GuideTests(Workspace):
         validate = runpy.run_path(str(DOCS / 'package.py'))['validate']
         with self.assertRaises(ValueError):
             validate(self.output.read_text(encoding='utf8'), b'different PDF')
+
+    def test_review_suspect_screenshots_in_preview_and_package(self):
+        from PIL import Image
+        images = []
+        for size, fmt in [((1280, 720), 'png'), ((465, 48), 'png'), ((262, 72), 'jpeg'),
+                          ((1152, 258), 'png'), ((1500, 300), 'png')]:
+            stream = io.BytesIO()
+            Image.new('RGB', size, 'white').save(stream, fmt)
+            data = base64.b64encode(stream.getvalue()).decode()
+            images.append(f'<img alt="example" src="data:image/{fmt};base64,{data}">')
+        warnings = io.StringIO()
+        with redirect_stderr(warnings):
+            self.build(''.join(images))
+        self.assertTrue(self.output.is_file())
+        self.assertEqual(self.output.read_text(encoding='utf8').count('<img '), 5)
+        preview = subprocess.run([sys.executable, '-B', '-X', 'utf8', str(DOCS / 'preview.py'),
+                                  str(self.output), str(self.root / 'check.js'), str(self.pdf)],
+                                 capture_output=True, encoding='utf8', check=True)
+        for report in (warnings.getvalue(), preview.stderr):
+            self.assertEqual(report.count('465×48'), 1)
+            self.assertIn('图 2', report)
+            self.assertIn('262×72', report)
+            self.assertIn('1500×300', report)
+            self.assertNotIn('1280×720', report)
+            self.assertNotIn('1152×258', report)
+            self.assertNotIn('base64', report)
 
 
 class SkillTests(unittest.TestCase):

@@ -5,6 +5,7 @@ from html.parser import HTMLParser
 from io import BytesIO
 from pathlib import Path
 import re
+import sys
 
 
 def check_css(css):
@@ -26,6 +27,7 @@ def check_image(src):
     try:
         with Image.open(BytesIO(data), formats=[formats[header.lower()]]) as picture:
             picture.load()
+            return picture.size
     except (OSError, SyntaxError) as exc:
         raise ValueError("截图无法解码或类型不符") from exc
 
@@ -42,7 +44,8 @@ class GuideParser(HTMLParser):
     def __init__(self, pdf=None):
         super().__init__()
         self.pdf = pdf
-        self.images = self.links = self.slots = 0
+        self.image_sizes = []
+        self.links = self.slots = 0
         self.in_style = False
 
     def handle_starttag(self, tag, attrs):
@@ -71,8 +74,7 @@ class GuideParser(HTMLParser):
                     raise ValueError("仅允许页内锚点及匹配的内嵌 PDF")
                 self.links += 1
         if tag == "img":
-            check_image(values.get("src") or "")
-            self.images += 1
+            self.image_sizes.append(check_image(values.get("src") or ""))
         self.in_style = tag == "style"
 
     def handle_endtag(self, tag):
@@ -88,14 +90,21 @@ class GuideParser(HTMLParser):
             self.slots += 1
 
 
-def validate(page, pdf=None):
+def validate(page, pdf=None, *, review_images=True):
     parser = GuideParser(pdf)
     parser.feed(page)
     parser.close()
     expected = (1, 0) if pdf is None else (0, 1)
     if (parser.slots, parser.links) != expected or parser.in_style:
         raise ValueError("检查样式闭合、PDF 占位或下载链接")
-    return parser.images
+    if review_images:
+        # Geometry can flag a toolbar crop, but cannot prove the entry point is visible.
+        for number, (width, height) in enumerate(parser.image_sizes, 1):
+            short, long = sorted((width, height))
+            if short < 240 or long >= 5 * short:
+                print(f"请复核图 {number}（{width}×{height}），可能只截了局部。"
+                      "检查完整后台或弹窗及操作框，细节图须附完整定位图。", file=sys.stderr)
+    return len(parser.image_sizes)
 
 
 def package(guide, pdf, output):
@@ -112,9 +121,9 @@ def package(guide, pdf, output):
     link = (f'<a download="release.pdf" href="data:application/pdf;base64,{encoded}">'
             '下载 PDF</a>')
     result = page.replace("<!--PDF-->", link)
-    count = validate(result, data)
+    count = validate(result, data, review_images=False)
     output.write_text(result, encoding="utf-8")
-    print(f"已验证 {count} 张内嵌截图，PDF 内容一致，共 {len(data)} 字节")
+    print(f"已解码 {count} 张内嵌图片，PDF 内容一致，共 {len(data)} 字节。请人工核对取景、标注和脱敏。")
 
 
 if __name__ == "__main__":

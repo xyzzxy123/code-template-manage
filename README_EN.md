@@ -84,6 +84,8 @@ Packaging and reports use Python 3.9+. Video production uses Python 3.10+, Hyper
 
 For guides with screenshots, install Pillow in the Python environment used for preview and packaging (`python -m pip install Pillow`). Both steps check static markup and embedded images. Final preview also compares the embedded PDF with the original. Recipients only need the HTML file.
 
+[Tutorial screenshots](skills/ctm-release-docs/references/screenshots.md) show the whole admin viewport with navigation or the complete active dialog. Outline the entry point in red before opening the dialog, then highlight the next action in the dialog. Use cropped test evidence only as supplementary detail. Preview and packaging flag small or narrow images by position. Review framing, highlights and redaction in both HTML and PDF.
+
 Reviewing or editing an existing plan never authorizes execution. Use `report-only` to summarize existing results without signing in. Set `"origin": "manual"` and identify the source for historical human observations without attachments. The report identifies unverified entries. Live pass and fail results still require evidence.
 
 The default voice is 团子 3.0. Reuse a voice the user specified or approved. Otherwise, confirm a sample and record approval only in the course project.
