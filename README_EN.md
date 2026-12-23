@@ -115,7 +115,17 @@ Project root/
     └── few-shots/       # Accepted examples shared with the team
 ```
 
-A retrospective records personal candidates by default. An explicit request to save directly writes accepted examples to the personal library and updates its index. To save to the team library, select it explicitly and confirm which examples to share. In Git projects, keep the personal library untracked and add `/.code-few-shot-personal/` to the root `.gitignore`.
+A retrospective records personal candidates by default. An explicit request to save directly writes accepted examples to the personal library and updates its index. To save to the team library, select it explicitly and confirm which examples to share. In Git projects, keep the personal library untracked. Use `/.code-few-shot-personal` in the root `.gitignore` without a trailing slash to cover both directories and symlinks.
+
+#### Share personal examples across worktrees
+
+Run **`$ctm Share personal examples, link future worktrees automatically and update AGENTS.md`** once per repository. This needs Python 3.9+ and Git with `--path-format=absolute`. Personal examples stay in the primary checkout. Team examples come from the current branch.
+
+- Setup adds a local rule in the common Git `info/exclude` for branches without the ignore rule. When permitted, it appends instructions once to the current project's root `AGENTS.md`.
+- Automatic linking uses a local `post-checkout` hook to create a Windows junction or a directory symlink on macOS/Linux. Existing hooks and custom `core.hooksPath` settings are preserved. Check the hook's script path if you move the installed skill.
+- Reads and audits can locate the primary library even when a checkout skips hooks. Use `$ctm Repair the personal library link in this worktree` to restore the link. Existing directories and conflicting links are preserved and reported.
+
+See [worktree setup and cleanup](skills/ctm-example-manage/references/worktrees.md) for manual operation.
 
 ### ctm-example-read
 

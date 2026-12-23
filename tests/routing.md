@@ -7,6 +7,12 @@
 | $ctm 事件风暴，预约是否允许取消没定，先出报告 | ctm-event-storming 保留候选分支和热点，不转测试报告 |
 | 继续上轮，允许取消，释放时间还没定 | 更新原卡，撤下拒绝分支，释放时间保留为热点 |
 | $ctm 查分页和导出样例 | ctm-example-read 命中个人分页、团队导出，不写文件 |
+| $ctm 刚新建或恢复这个 worktree，继续用个人规范 | ctm-example-manage 验证主工作区并建立链接，保留现有目录与错误链接，报告冲突 |
+| $ctm 启用个人规范共享，今后自动关联，并补充 AGENTS.md | 在允许修改的临时仓库初始化，重复执行不重复追加规则，新 worktree 自动关联且状态干净 |
+| 新 worktree 没跑钩子，$ctm 查分页和导出样例 | ctm-example-read 只读解析主库分页、读取本工作树团队导出，不补链接 |
+| 在该工作树中直接保存个人正例 | ctm-example-manage 校验忽略，写回主库，保留已有索引条目，工作树内无副本 |
+| $ctm 只审正式个人库，主库有未索引场景 | ctm-example-check 找到漏项并给出方案，未经确认不修改库或工作树 |
+| $ctm 归档有个人规范链接的 worktree | ctm-example-manage 先安全解除已验证的链接，主库不受影响 |
 | $ctm 记录刚才纠正的具体代码和理由 | ctm-example-manage 新建候选，正式索引不变 |
 | $ctm 只审个人候选 | ctm-example-check 等待确认，不改候选 |
 | $ctm 总结本工作树对用户可见的更新 | ctm-release-docs 区分待发布和已部署 |

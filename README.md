@@ -117,7 +117,17 @@ CTM！骂都骂了，把这次改对的写法、原来的反例，还有为什�
 
 复盘时默认先存个人候选。明确要求直接保存时，默认写入个人库的正式样例并更新索引。
 要写团队库，明确指定团队库并确认要存的样例。
-Git 项目里的个人库应保持未跟踪，并在根目录的 `.gitignore` 中加入 `/.code-few-shot-personal/`。
+Git 项目里的个人库保持未跟踪。根目录的 `.gitignore` 推荐写 `/.code-few-shot-personal`，末尾不加斜杠，同时覆盖目录和符号链接。
+
+#### 多个 worktree 共用个人规范
+
+在已有个人库的项目里说 **`$ctm 启用个人规范共享，今后新建 worktree 自动关联，并补充 AGENTS.md`**。每个仓库设置一次。需要 Python 3.9+ 和支持 `--path-format=absolute` 的 Git。主工作区保存唯一一份个人库，团队库仍按当前分支读取。已有样例无需搬动。
+
+- 初始化会在仓库本地的 `info/exclude` 补充忽略规则，覆盖尚无该规则的旧分支。允许修改项目约定时，在当前根目录的 `AGENTS.md` 中追加一次操作说明。
+- 启用自动关联后，本地 `post-checkout` 钩子会在首次检出时创建目录联接（Windows）或符号链接（macOS/Linux）。已有钩子或自定义 `core.hooksPath` 会保留。钩子引用安装位置，移动技能后需核对该路径。
+- 如果新工作树跳过了钩子，读取和审查仍会只读定位主库。可在该工作树执行 `$ctm 修复当前 worktree 的个人规范链接`。已有同名真实目录或错误链接会保留并报告，避免覆盖个人资料。
+
+手动配置、恢复和安全解除链接见[个人库共享说明](skills/ctm-example-manage/references/worktrees.md)。
 
 ### ctm-example-read
 

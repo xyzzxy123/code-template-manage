@@ -1,6 +1,6 @@
 # Personal few-shot candidates
 
-Store pending examples in `.code-few-shot-personal/candidates.md`, outside the formal index and scenes. Create it on first capture with the heading `# 个人 Few-shot 候选`. Keep the resolved file inside the project's personal library. Apply [personal Git checks](personal-git.md) before writes or deletions.
+Store pending examples in `.code-few-shot-personal/candidates.md`, outside the formal index and scenes. In Git, [resolve the shared library](worktrees.md) before looking up IDs. Create the file on first capture with the heading `# 个人 Few-shot 候选`. Keep it inside the resolved personal library. Apply [personal Git checks](personal-git.md) before writes or deletions.
 
 ## Entry format
 
